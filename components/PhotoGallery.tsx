@@ -13,9 +13,7 @@ interface Photo {
   src: string;
   alt: string;
   caption?: string;
-  span: string; // grid span class
   rotate: number; // slight rotation
-  aspect: string; // aspect-ratio class
 }
 
 const photos: Photo[] = [
@@ -23,47 +21,35 @@ const photos: Photo[] = [
     src: "/assets/img/1.png",
     alt: "Foto favorit Velly 1",
     caption: "potongan cerita kecil",
-    span: "sm:col-span-2 sm:row-span-2",
     rotate: -1.5,
-    aspect: "aspect-[4/5]",
   },
   {
     src: "/assets/img/2.png",
     alt: "Foto favorit Velly 2",
     caption: "senyum yang disimpan",
-    span: "",
     rotate: 2,
-    aspect: "aspect-square",
   },
   {
     src: "/assets/img/3.png",
     alt: "Foto favorit Velly 3",
-    span: "",
     rotate: -1,
-    aspect: "aspect-[3/4]",
   },
   {
     src: "/assets/img/4.png",
     alt: "Foto favorit Velly 4",
     caption: "momen favorit",
-    span: "sm:row-span-2",
     rotate: 1.5,
-    aspect: "aspect-[3/5]",
   },
   {
     src: "/assets/img/5.png",
     alt: "Foto favorit Velly 5",
     caption: "soft memory",
-    span: "sm:col-span-2",
     rotate: -2,
-    aspect: "aspect-[16/10]",
   },
   {
     src: "/assets/img/6.png",
     alt: "Foto favorit Velly 6",
-    span: "",
     rotate: 2.5,
-    aspect: "aspect-square",
   },
 ];
 
@@ -160,7 +146,7 @@ export default function PhotoGallery() {
         </div>
 
         {/* Photo Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:auto-rows-[180px] md:auto-rows-[200px] lg:gap-5">
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:gap-5">
           {photos.map((photo, i) => (
             <motion.button
               key={photo.src}
@@ -172,27 +158,27 @@ export default function PhotoGallery() {
               whileHover={{ scale: 1.03, rotate: photo.rotate * 1.5, zIndex: 10 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => openLightbox(photo)}
-              className={`group relative overflow-hidden rounded-3xl border border-pink-100 bg-white p-2 shadow-sm shadow-pink-100/30 transition-shadow hover:shadow-lg hover:shadow-pink-200/40 ${photo.span}`}
+              className="group relative overflow-hidden rounded-2xl border border-pink-100 bg-white p-1.5 shadow-sm shadow-pink-100/30 transition-shadow hover:shadow-lg hover:shadow-pink-200/40 sm:rounded-3xl sm:p-2"
               style={{ transform: `rotate(${photo.rotate}deg)` }}
               aria-label={`Lihat ${photo.alt}`}
             >
               {/* Tape sticker decoration */}
-              <div className="absolute -right-1 -top-1 z-20 h-6 w-10 rotate-[35deg] rounded-sm bg-pink-200/40" />
+              <div className="absolute -right-1 -top-1 z-20 h-5 w-8 rotate-[35deg] rounded-sm bg-pink-200/40 sm:h-6 sm:w-10" />
 
               {/* Image */}
-              <div className="relative h-full w-full overflow-hidden rounded-2xl">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl sm:rounded-2xl">
                 <Image
                   src={photo.src}
                   alt={photo.alt}
                   fill
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 33vw"
                 />
               </div>
 
               {/* Caption */}
               {photo.caption && (
-                <p className="mt-1.5 truncate px-1 text-center text-[10px] font-medium text-rose-400/60">
+                <p className="mt-1 truncate px-1 text-center text-[10px] font-medium text-rose-400/60">
                   {photo.caption}
                 </p>
               )}

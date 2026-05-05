@@ -691,7 +691,7 @@ export default function ProfileCards() {
         </div>
 
         {/* Cards Grid */}
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {profileData.map((item, i) => {
             const Icon = item.icon;
             const isBursting = burstId === item.id;
@@ -711,20 +711,20 @@ export default function ProfileCards() {
                 whileHover={{ y: -5, scale: 1.03 }}
                 whileTap={{ scale: 0.96 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                className="group relative flex cursor-pointer flex-col items-center gap-3 overflow-visible rounded-2xl border border-pink-100 bg-white/80 px-5 py-7 text-center shadow-sm backdrop-blur transition-shadow hover:shadow-md"
+                className="group relative flex cursor-pointer flex-col items-center gap-2 overflow-visible rounded-2xl border border-pink-100 bg-white/80 px-3 py-4 text-center shadow-sm backdrop-blur transition-shadow hover:shadow-md sm:gap-3 sm:px-5 sm:py-7"
               >
                 {/* Icon */}
                 <div
-                  className={`flex h-12 w-12 items-center justify-center rounded-xl ${item.bg} transition-transform group-hover:scale-110`}
+                  className={`flex h-10 w-10 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${item.bg} transition-transform group-hover:scale-110`}
                 >
-                  <Icon className={`h-6 w-6 ${item.color}`} />
+                  <Icon className={`h-5 w-5 sm:h-6 sm:w-6 ${item.color}`} />
                 </div>
 
                 {/* Label & Value */}
-                <span className="text-xs font-medium tracking-wide text-rose-400">
+                <span className="text-[10px] font-medium tracking-wide text-rose-400 sm:text-xs">
                   {item.label}
                 </span>
-                <span className="text-base font-bold text-rose-700">
+                <span className="text-sm font-bold text-rose-700 sm:text-base">
                   {item.value}
                 </span>
 
